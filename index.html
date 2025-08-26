@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acompanhamento Carinhoso Slim Power - Com a Adri</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'sr-purple': '#8B5CF6',
+                        'sr-pink': '#EC4899',
+                        'sr-orange': '#F97316',
+                        'sr-green': '#10B981',
+                        'sr-dark': '#1F2937',
+                    },
+                    fontFamily: {
+                        'montserrat': ['Montserrat', 'sans-serif'],
+                        'open-sans': ['Open Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #EC4899 0%, #F97316 50%, #10B981 100%);
+        }
+        .glass-effect {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.1);
+        }
+        .check-animation {
+            transition: all 0.3s ease;
+        }
+        .check-animation:checked + label {
+            transform: scale(1.02);
+        }
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        .sr-button {
+            background: linear-gradient(135deg, #8B5CF6, #EC4899);
+            transition: all 0.3s ease;
+        }
+        .sr-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(139, 92, 246, 0.3);
+        }
+        .progress-bar {
+            background: linear-gradient(90deg, #10B981, #8B5CF6);
+            transition: width 0.5s ease;
+        }
+        .celebration {
+            animation: celebration 2s ease-in-out;
+        }
+        @keyframes celebration {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #f39c12;
+            animation: confetti-fall 3s linear infinite;
+        }
+        @keyframes confetti-fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+        .badge-glow {
+            animation: badge-glow 2s ease-in-out infinite alternate;
+        }
+        @keyframes badge-glow {
+            from { box-shadow: 0 0 5px rgba(139, 92, 246, 0.5); }
+            to { box-shadow: 0 0 20px rgba(139, 92, 246, 0.8); }
+        }
+    </style>
+</head>
+<body class="font-open-sans bg-gray-50 text-gray-800">
+    <!-- Celebration Modal -->
+    <div id="celebrationModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-2xl p-8 max-w-md mx-4 text-center celebration">
+            <div class="text-6xl mb-4">🎉</div>
+            <h3 class="font-montserrat font-bold text-2xl text-sr-dark mb-4" id="celebrationTitle">Parabéns!</h3>
+            <p class="font-open-sans text-gray-600 mb-6" id="celebrationMessage">Você completou todas as atividades do dia!</p>
+            <button onclick="closeCelebration()" class="sr-button text-white font-montserrat font-bold px-6 py-3 rounded-full">
+                Obrigada, Adri! 💜
+            </button>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="gradient-bg min-h-screen flex items-center justify-center relative overflow-hidden">
+        <div class="absolute inset-0 bg-black opacity-10"></div>
+        <div class="container mx-auto px-4 text-center relative z-10">
+            <div class="max-w-4xl mx-auto">
+                <!-- Product Image - Realistic Bottle -->
+                <div class="mb-8 floating">
+                    <div class="relative inline-block">
+                        <!-- Bottle Shape -->
+                        <div class="relative mx-auto" style="width: 200px; height: 320px;">
+                            <!-- Bottle Body -->
+                            <div class="absolute bottom-0 w-full h-72 bg-gradient-to-b from-amber-900 to-amber-950 rounded-b-3xl shadow-2xl">
+                                <!-- Label -->
+                                <div class="absolute inset-x-2 top-8 bottom-8 bg-gradient-to-b from-orange-400 via-pink-500 to-orange-600 rounded-2xl shadow-lg overflow-hidden">
+                                    <!-- Leaf decoration -->
+                                    <div class="absolute top-2 left-2">
+                                        <svg class="w-8 h-8 text-green-300" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M17,8C8,10 5.9,16.17 3.82,21.34L5.71,22L6.66,19.7C7.14,19.87 7.64,20 8,20C19,20 22,3 22,3C21,5 14,5.25 9,6.25C4,7.25 2,11.5 2,13.5C2,15.5 3.75,17.25 3.75,17.25C7,8 17,8 17,8Z"/>
+                                        </svg>
+                                    </div>
+                                    
+                                    <!-- Brand Text -->
+                                    <div class="text-center px-3" style="padding-top: 16px;">
+                                        <div class="text-white text-xs font-montserrat font-bold" style="margin-bottom: 30px; letter-spacing: 3px;">COMPOSTO</div>
+                                        <div class="text-yellow-200 text-lg font-montserrat font-black" style="margin-bottom: 20px; letter-spacing: 4px;">SLIM</div>
+                                        <div class="text-yellow-200 text-lg font-montserrat font-black" style="margin-bottom: 20px; letter-spacing: 4px;">POWER</div>
+                                        <div class="text-green-300 text-base font-montserrat font-black" style="margin-bottom: 25px; letter-spacing: 5px;">SR</div>
+                                        <div class="text-white text-xs font-montserrat font-bold" style="margin-bottom: 35px; letter-spacing: 4px;">CAPS</div>
+                                        
+                                        <!-- Features -->
+                                        <div style="margin-top: 20px;">
+                                            <div class="text-white text-xs" style="margin-bottom: 16px; letter-spacing: 2px;">SUPLEMENTO</div>
+                                            <div class="text-white text-xs" style="margin-bottom: 16px; letter-spacing: 2px;">ALIMENTAR</div>
+                                            <div class="text-white text-xs" style="margin-bottom: 16px; letter-spacing: 2px;">EM CÁPSULAS</div>
+                                            <div class="text-yellow-200 text-sm font-bold" style="margin-bottom: 8px;">30 cápsulas</div>
+                                            <div class="text-white text-xs">550mg cada</div>
+                                        </div>
+                                        
+                                        <!-- 100% Natural Badge -->
+                                        <div class="absolute left-1/2 transform -translate-x-1/2" style="bottom: 8px;">
+                                            <div class="bg-white/40 text-white text-xs px-3 py-1 rounded-full font-semibold" style="letter-spacing: 2px;">
+                                                100% Natural
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Bottle highlights -->
+                                <div class="absolute left-4 top-12 w-2 h-32 bg-white/20 rounded-full"></div>
+                                <div class="absolute right-4 top-16 w-1 h-24 bg-white/10 rounded-full"></div>
+                            </div>
+                            
+                            <!-- Bottle Cap -->
+                            <div class="absolute top-0 left-1/2 transform -translate-x-1/2 w-20 h-16">
+                                <div class="w-full h-full bg-gray-800 rounded-t-xl shadow-lg relative">
+                                    <!-- Cap details -->
+                                    <div class="absolute inset-1 bg-gray-700 rounded-t-lg"></div>
+                                    <div class="absolute top-2 left-1/2 transform -translate-x-1/2 w-12 h-3 bg-gray-600 rounded"></div>
+                                </div>
+                            </div>
+                            
+                            <!-- Capsules spilling out -->
+                            <div class="absolute -bottom-4 -left-8 flex space-x-1">
+                                <div class="w-4 h-6 bg-orange-400 rounded-full transform rotate-12 shadow-md"></div>
+                                <div class="w-4 h-6 bg-orange-500 rounded-full transform -rotate-6 shadow-md"></div>
+                                <div class="w-4 h-6 bg-orange-400 rounded-full transform rotate-45 shadow-md"></div>
+                            </div>
+                        </div>
+                        
+                        <!-- Badges -->
+                        <div class="absolute -top-6 -right-6 bg-green-500 text-white px-3 py-2 rounded-full text-xs font-bold transform rotate-12 shadow-lg">
+                            <div class="text-center">
+                                <div>O MAIS</div>
+                                <div>VENDIDO</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Glow effect -->
+                        <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent animate-pulse rounded-3xl"></div>
+                    </div>
+                </div>
+
+                <h1 class="font-montserrat font-black text-4xl md:text-6xl text-white mb-6 leading-tight">
+                    ACOMPANHAMENTO<br>
+                    <span class="text-green-300">CARINHOSO</span>
+                </h1>
+                
+                <p class="font-open-sans text-xl md:text-2xl text-white mb-4 font-light">
+                    "Não é só sobre tomar cápsula,<br>
+                    é sobre cuidar de você com carinho."
+                </p>
+                
+                <p class="font-open-sans text-lg text-white/90 mb-8">
+                    - Adri, sua amiga virtual 💜
+                </p>
+
+                <button onclick="scrollToChecklist()" class="sr-button text-white font-montserrat font-bold text-lg px-8 py-4 rounded-full shadow-lg">
+                    Vamos começar juntas? 🤗
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Streak Counter -->
+    <section class="py-8 bg-white border-b">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto">
+                <div class="flex justify-center items-center space-x-8">
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-sr-purple" id="streakCount">0</div>
+                        <div class="text-sm text-gray-600">Dias Seguidos</div>
+                        <div class="text-xs text-gray-500">🔥 Sequência</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-sr-green" id="badgeCount">0</div>
+                        <div class="text-sm text-gray-600">Conquistas</div>
+                        <div class="text-xs text-gray-500">🏆 Badges</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-sr-orange" id="adriMessages">0</div>
+                        <div class="text-sm text-gray-600">Mensagens</div>
+                        <div class="text-xs text-gray-500">💌 Da Adri</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Adri's Corner -->
+    <section class="py-16 bg-gradient-to-br from-purple-50 to-pink-50">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto">
+                <div class="flex flex-col md:flex-row items-center gap-8">
+                    <div class="w-32 h-32 md:w-48 md:h-48 bg-gradient-to-br from-sr-purple to-sr-pink rounded-full flex items-center justify-center shadow-lg">
+                        <span class="text-white font-montserrat font-black text-3xl md:text-5xl">A</span>
+                    </div>
+                    <div class="flex-1 text-center md:text-left">
+                        <h2 class="font-montserrat font-bold text-3xl md:text-4xl text-sr-dark mb-4">
+                            Cantinho da <span class="text-sr-purple">Adri</span> 💜
+                        </h2>
+                        <div class="bg-white/70 rounded-xl p-4 mb-4">
+                            <p class="font-open-sans text-lg text-gray-700 leading-relaxed" id="adriDailyMessage">
+                                "Oi, linda! Que bom te ver aqui hoje. Lembra: não é sobre perfeição, é sobre consistência. 
+                                Cada pequeno gesto que você faz por você mesma já é uma vitória! 🌟"
+                            </p>
+                        </div>
+                        <p class="font-open-sans text-sm text-gray-600 italic">
+                            ✨ A mensagem muda a cada dia que você visita o app!
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Badges Collection -->
+    <section class="py-12 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto">
+                <h3 class="font-montserrat font-bold text-2xl text-center text-sr-dark mb-8">
+                    Suas Conquistas 🏆
+                </h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4" id="badgesContainer">
+                    <!-- Badges will be dynamically added here -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Checklist Interativo -->
+    <section id="checklist" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="font-montserrat font-bold text-3xl md:text-4xl text-center text-sr-dark mb-4">
+                    Seus <span class="text-sr-green">7 Dias</span> de Carinho
+                </h2>
+                <p class="font-open-sans text-lg text-gray-600 text-center mb-12">
+                    Sem pressão, sem cobrança. Apenas pequenos gestos de autocuidado ✨
+                </p>
+
+                <div class="space-y-6">
+                    <!-- Dia 1 -->
+                    <div class="bg-white rounded-2xl p-6 shadow-lg card-hover" data-day="1">
+                        <h3 class="font-montserrat font-bold text-xl text-sr-dark mb-4 flex items-center">
+                            <span class="bg-sr-purple text-white w-8 h-8 rounded-full flex items-center justify-center text-sm mr-3">1</span>
+                            Dia 1 - Olá, você incrível! 🌸
+                        </h3>
+                        <div class="grid md:grid-cols-3 gap-4">
+                            <div class="space-y-3">
+                                <h4 class="font-montserrat font-semibold text-orange-500 text-sm">🌅 MANHÃ</h4>
+                                <label class="flex items-center space-x-3 cursor-pointer p-2 rounded-lg transition-all">
+                                    <input type="checkbox" class="check-animation w-5 h-5 text-sr-green rounded focus:ring-sr-green" data-day="1" data-period="morning" data-task="caps">
+                                    <span class="text-gray-700">Tomei 1 cápsula após o café ☕</span>
+                                </label>
+                                <label class="flex items-center space-x-3 cursor-pointer p-2 rounded-lg transition-all">
+                                    <input type="checkbox" class="check-animation w-5 h-5 text-sr-green rounded focus:ring-sr-green" data-day="1" data-period="morning" data-task="water">
+                                    <span class="text-gray-700">Bebi água assim que acordei 💧</span>
+                                </label>
+                            </div>
+                            <div class="space-y-3">
+                                <h4 class="font-montserrat font-semibold text-orange-500 text-sm">☀️ TARDE</h4>
+                                <label class="flex items-center space-x-3 cursor-pointer p-2 rounded-lg transition-all">
+                                    <input type="checkbox" class="check-animation w-5 h-5 text-sr-green rounded focus:ring-sr-green" data-day="1" data-period="afternoon" data-task="movement">
+                                    <span class="text-gray-700">Me movimentei um pouquinho 🚶‍♀️</span>
+                                </label>
+                                <label class="flex items-center space-x-3 cursor-pointer p-2 rounded-lg transition-all">
+                                    <input type="checkbox" class="check-animation w-5 h-5 text-sr-green rounded focus:ring-sr-green" data-day="1" data-period="afternoon" data-task="smile">
+                                    <span class="text-gray-700">Sorri para mim no espelho 😊</span>
+                                </label>
+                            </div>
+                            <div class="space-y-3">
+                                <h4 class="font-montserrat font-semibold text-orange-500 text-sm">🌙 NOITE</h4>
+                                <label class="flex items-center space-x-3 cursor-pointer p-2 rounded-lg transition-all">
+                                    <input type="checkbox" class="check-animation w-5 h-5 text-sr-green rounded focus:ring-sr-green" data-day="1" data-period="night" data-task="gratitude">
+                                    <span class="text-gray-700">Pensei em algo bom do dia 🙏</span>
+                                </label>
+                                <label class="flex items-center space-x-3 cursor-pointer p-2 rounded-lg transition-all">
+                                    <input type="checkbox" class="check-animation w-5 h-5 text-sr-green rounded focus:ring-sr-green" data-day="1" data-period="night" data-task="rest">
+                                    <span class="text-gray-700">Relaxei antes de dormir 🌙</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="day-celebration hidden mt-4 p-4 bg-green-100 rounded-lg text-center">
+                            <p class="text-green-800 font-semibold">🎉 Dia completo! Você é demais! 💚</p>
+                        </div>
+                    </div>
+
+                    <!-- Dia 2 -->
+                    <div class="bg-white rounded-2xl p-6 shadow-lg card-hover" data-day="2">
+                        <h3 class="font-montserrat font-bold text-xl text-sr-dark mb-4 flex items-center">
+                            <span class="bg-sr-purple text-white w-8 h-8 rounded-full flex items-center justify-center text-sm mr-3">2</span>
+                            Dia 2 - Continuando com leveza 🦋
+                        </h3>
+                        <div class="grid md:grid-cols-3 gap-4">
+                            <div class="space-y-3">
+                                <h4 class="font-montserrat font-semibold text-orange-500 text-sm">🌅 MANHÃ</h4>
+                                <label class="flex items-center space-x-3 cursor-pointer p-2 rounded-lg transition-all">
+                                    <input type="checkbox" class="check-animation w-5 h-5 text-sr-green rounded focus:ring-sr-green" data-day="2" data-period="morning" data-task="caps">
+                                    <span class="text-gray-700">Tomei 1 cápsula após o café ☕</span>
+                                </label>
+                                <label class="flex items-center space-x-3 cursor-pointer p-2 rounded-lg transition-all">
+                                    <input type="checkbox" class="check-animation w-5 h-5 text-sr-green rounded focus:ring-sr-green" data-day="2" data-period="morning" data-task="breathe">
+                                    <span class="text-gray-700">Respirei fundo 3 vezes 🫁</span>
+                                </label>
+                            </div>
+                            <div class="space-y-3">
+                                <h4 class="font-montserrat font-semibold text-orange-500 text-sm">☀️ TARDE</h4>
+                                <label class="flex items-center space-x-3 cursor-pointer p-2 rounded-lg transition-all">
+                                    <input type="checkbox" class="check-animation w-5 h-5 text-sr-green rounded focus:ring-sr-green" data-day="2" data-period="afternoon" data-task="hydrate">
+                                    <span class="text-gray-700">Bebi mais água que ontem 💧</span>
+                                </label>
+                                <label class="flex items-center space-x-3 cursor-pointer p-2 rounded-lg transition-all">
+                                    <input type="checkbox" class="check-animation w-5 h-5 text-sr-green rounded focus:ring-sr-green" data-day="2" data-period="afternoon" data-task="mindful">
+                                    <span class="text-gray-700">Comi devagar numa refeição 🍽️</span>
+                                </label>
+                            </div>
+                            <div class="space-y-3">
+                                <h4 class="font-montserrat font-semibold text-orange-500 text-sm">🌙 NOITE</h4>
+                                <label class="flex items-center space-x-3 cursor-pointer p-2 rounded-lg transition-all">
+                                    <input type="checkbox" class="check-animation w-5 h-5 text-sr-green rounded focus:ring-sr-green" data-day="2" data-period="night" data-task="selfcare">
+                                    <span class="text-gray-700">Fiz algo só pra mim 💅</span>
+                                </label>
+                                <label class="flex items-center space-x-3 cursor-pointer p-2 rounded-lg transition-all">
+                                    <input type="checkbox" class="check-animation w-5 h-5 text-sr-green rounded focus:ring-sr-green" data-day="2" data-period="night" data-task="digital">
+                                    <span class="text-gray-700">Diminuí o tempo no celular 📱</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="day-celebration hidden mt-4 p-4 bg-green-100 rounded-lg text-center">
+                            <p class="text-green-800 font-semibold">🎉 Dois dias no ritmo! Que orgulho! 💚</p>
+                        </div>
+                    </div>
+
+                    <!-- Dia 3 -->
+                    <div class="bg-white rounded-2xl p-6 shadow-lg card-hover" data-day="3">
+                        <h3 class="font-montserrat font-bold text-xl text-sr-dark mb-4 flex items-center">
+                            <span class="bg-sr-orange text-white w-8 h-8 rounded-full flex items-center justify-center text-sm mr-3">3</span>
+                            Dia 3 - Criando carinho por mim 🌺
+                        </h3>
+                        <div class="grid md:grid-cols-3 gap-4">
+                            <div class="space-y-3">
+                                <h4 class="font-montserrat font-semibold text-orange-500 text-sm">🌅 MANHÃ</h4>
+                                <label class="flex items-center space-x-3 cursor-pointer p-2 rounded-lg transition-all">
+                                    <input type="checkbox" class="check-animation w-5 h-5 text-sr-green rounded focus:ring-sr-green" data-day="3" data-period="morning" data-task="caps">
+                                    <span class="text-gray-700">Tomei 1 cápsula após o café ☕</span>
+                                </label>
+                                <label class="flex items-center space-x-3 cursor-pointer p-2 rounded-lg transition-all">
+                                    <input type="checkbox" class="check-animation w-5 h-5 text-sr-green rounded focus:ring-sr-green" data-day="3" data-period="morning" data-task="stretch">
+                                    <span class="text-gray-700">Me espreguicei bem 🤸‍♀️</span>
+                                </label>
+                            </div>
+                            <div class="space-y-3">
+                                <h4 class="font-montserrat font-semibold text-orange-500 text-sm">☀️ TARDE</h4>
+                                <label class="flex items-center space-x-3 cursor-pointer p-2 rounded-lg transition-all">
+                                    <input type="checkbox" class="check-animation w-5 h-5 text-sr-green rounded focus:ring-sr-green" data-day="3" data-period="afternoon" data-task="sun">
+                                    <span class="text-gray-700">Peguei um solzinho ☀️</span>
+                                </label>
+                                <label class="flex items-center space-x-3 cursor-pointer p-2 rounded-lg transition-all">
+                                    <input type="checkbox" class="check-animation w-5 h-5 text-sr-green rounded focus:ring-sr-green" data-day="3" data-period="afternoon" data-task="music">
+                                    <span class="text-gray-700">Ouvi uma música que amo 🎵</span>
+                                </label>
+                            </div>
+                            <div class="space-y-3">
+                                <h4 class="font-montserrat font-semibold text-orange-500 text-sm">🌙 NOITE</h4>
+                                <label class="flex items-center space-x-3 cursor-pointer p-2 rounded-lg transition-all">
+                                    <input type="checkbox" class="check-animation w-5 h-5 text-sr-green rounded focus:ring-sr-green" data-day="3" data-period="night" data-task="journal">
+                                    <span class="text-gray-700">Escrevi como me sinto 📝</span>
+                                </label>
+                                <label class="flex items-center space-x-3 cursor-pointer p-2 rounded-lg transition-all">
+                                    <input type="checkbox" class="check-animation w-5 h-5 text-sr-green rounded focus:ring-sr-green" data-day="3" data-period="night" data-task="tea">
+                                    <span class="text-gray-700">Tomei algo quentinho 🍵</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="day-celebration hidden mt-4 p-4 bg-green-100 rounded-lg text-center">
+                            <p class="text-green-800 font-semibold">🎉 Três dias! Que sequência linda! 💚</p>
+                        </div>
+                    </div>
+
+                    <!-- Dia 4 -->
+                    <div class="bg-white rounded-2xl p-6 shadow-lg card-hover" data-day="4">
+                        <h3 class="font-montserrat font-bold text-xl text-sr-dark mb-4 flex items-center">
+                            <span class="bg-sr-green text-white w-8 h-8 rounded-full flex items-center justify-center text-sm mr-3">4</span>
+                            Dia 4 - Metade da jornada! 🌈
+                        </h3>
+                        <div class="grid md:grid-cols-3 gap-4">
+                            <div class="space-y-3">
+                                <h4 class="font-montserrat font-semibold text-orange-500 text-sm">🌅 MANHÃ</h4>
+                                <label class="flex items-center space-x-3 cursor-pointer p-2 rounded-lg transition-all">
+                                    <input type="checkbox" class="check-animation w-5 h-5 text-sr-green rounded focus:ring-sr-green" data-day="4" data-period="morning" data-task="caps">
+                                    <span class="text-gray-700">Tomei 1 cápsula após o café ☕</span>
+                                </label>
+                                <label class="flex items-center space-x-3 cursor-pointer p-2 rounded-lg transition-all">
+                                    <input type="checkbox" class="check-animation w-5 h-5 text-sr-green rounded focus:ring-sr-green" data-day="4" data-period="morning" data-task="affirmation">
+                                    <span class="text-gray-700">Me elogiei no espelho 💖</span>
+                                </label>
+                            </div>
+                            <div class="space-y-3">
+                                <h4 class="font-montserrat font-semibold text-orange-500 text-sm">☀️ TARDE</h4>
+                                <label class="flex items-center space-x-3 cursor-pointer p-2 rounded-lg transition-all">
+                                    <input type="checkbox" class="check-animation w-5 h-5 text-sr-green rounded focus:ring-sr-green" data-day="4" data-period="afternoon" data-task="energy">
+                                    <span class="text-gray-700">Prestei atenção na minha energia ⚡</span>
+                                </label>
+                                <label class="flex items-center space-x-3 cursor-pointer p-2 rounded-lg transition-all">
+                                    <input type="checkbox" class="check-animation w-5 h-5 text-sr-green rounded focus:ring-sr-green" data-day="4" data-period="afternoon" data-task="nature">
+                                    <span class="text-gray-700">Olhei para plantas ou céu 🌿</span>
+                                </label>
+                            </div>
+                            <div class="space-y-3">
+                                <h4 class="font-montserrat font-semibold text-orange-500 text-sm">🌙 NOITE</h4>
+                                <label class="flex items-center space-x-3 cursor-pointer p-2 rounded-lg transition-all">
+                                    <input type="checkbox" class="check-animation w-5 h-5 text-sr-green rounded focus:ring-sr-green" data-day="4" data-period="night" data-task="celebration">
+                                    <span class="text-gray-700">Celebrei estar na metade! 🎉</span>
+                                </label>
+                                <label class="flex items-center space-x-3 cursor-pointer p-2 rounded-lg transition-all">
+                                    <input type="checkbox" class="check-animation w-5 h-5 text-sr-green rounded focus:ring-sr-green" data-day="4" data-period="night" data-task="comfort">
+                                    <span class="text-gray-700">Fiz algo que me conforta 🤗</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="day-celebration hidden mt-4 p-4 bg-green-100 rounded-lg text-center">
+                            <p class="text-green-800 font-semibold">🎉 Metade da jornada! Você está arrasando! 💚</p>
+                        </div>
+                    </div>
+
+                    <!-- Dia 5 -->
+                    <div class="bg-white rounded-2xl p-6 shadow-lg card-hover" data-day="5">
+                        <h3 class="font-montserrat font-bold text-xl text-sr-dark mb-4 flex items-center">
+                            <span class="bg-sr-pink text-white w-8 h-8 rounded-full flex items-center justify-center text-sm mr-3">5</span>
+                            Dia 5 - Quase chegando! 🌟
+                        </h3>
+                        <div class="grid md:grid-cols-3 gap-4">
+                            <div class="space-y-3">
+                                <h4 class="font-montserrat font-semibold text-orange-500 text-sm">🌅 MANHÃ</h4>
+                                <label class="flex items-center space-x-3 cursor-pointer p-2 rounded-lg transition-all">
+                                    <input type="checkbox" class="check-animation w-5 h-5 text-sr-green rounded focus:ring-sr-green" data-day="5" data-period="morning" data-task="caps">
+                                    <span class="text-gray-700">Tomei 1 cápsula após o café ☕</span>
+                                </label>
+                                <label class="flex items-center space-x-3 cursor-pointer p-2 rounded-lg transition-all">
+                                    <input type="checkbox" class="check-animation w-5 h-5 text-sr-green rounded focus:ring-sr-green" data-day="5" data-period="morning" data-task="intention">
+                                    <span class="text-gray-700">Defini uma intenção pro dia 🎯</span>
+                                </label>
+                            </div>
+                            <div class="space-y-3">
+                                <h4 class="font-montserrat font-semibold text-orange-500 text-sm">☀️ TARDE</h4>
+                                <label class="flex items-center space-x-3 cursor-pointer p-2 rounded-lg transition-all">
+                                    <input type="checkbox" class="check-animation w-5 h-5 text-sr-green rounded focus:ring-sr-green" data-day="5" data-period="afternoon" data-task="friend">
+                                    <span class="text-gray-700">Conversei com alguém querido 💬</span>
+                                </label>
+                                <label class="flex items-center space-x-3 cursor-pointer p-2 rounded-lg transition-all">
+                                    <input type="checkbox" class="check-animation w-5 h-5 text-sr-green rounded focus:ring-sr-green" data-day="5" data-period="afternoon" data-task="joy">
+                                    <span class="text-gray-700">Fiz algo que me deu alegria 😄</span>
+                                </label>
+                            </div>
+                            <div class="space-y-3">
+                                <h4 class="font-montserrat font-semibold text-orange-500 text-sm">🌙 NOITE</h4>
+                                <label class="flex items-center space-x-3 cursor-pointer p-2 rounded-lg transition-all">
+                                    <input type="checkbox" class="check-animation w-5 h-5 text-sr-green rounded focus:ring-sr-green" data-day="5" data-period="night" data-task="progress">
+                                    <span class="text-gray-700">Reconheci meu progresso 📈</span>
+                                </label>
+                                <label class="flex items-center space-x-3 cursor-pointer p-2 rounded-lg transition-all">
+                                    <input type="checkbox" class="check-animation w-5 h-5 text-sr-green rounded focus:ring-sr-green" data-day="5" data-period="night" data-task="tomorrow">
+                                    <span class="text-gray-700">Planejei algo bom pra amanhã 📅</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="day-celebration hidden mt-4 p-4 bg-green-100 rounded-lg text-center">
+                            <p class="text-green-800 font-semibold">🎉 Cinco dias! Que constância incrível! 💚</p>
+                        </div>
+                    </div>
+
+                    <!-- Dia 6 -->
+                    <div class="bg-white rounded-2xl p-6 shadow-lg card-hover" data-day="6">
+                        <h3 class="font-montserrat font-bold text-xl text-sr-dark mb-4 flex items-center">
+                            <span class="bg-gradient-to-r from-sr-purple to-sr-pink text-white w-8 h-8 rounded-full flex items-center justify-center text-sm mr-3">6</span>
+                            Dia 6 - Reta final! 🎊
+                        </h3>
+                        <div class="grid md:grid-cols-3 gap-4">
+                            <div class="space-y-3">
+                                <h4 class="font-montserrat font-semibold text-orange-500 text-sm">🌅 MANHÃ</h4>
+                                <label class="flex items-center space-x-3 cursor-pointer p-2 rounded-lg transition-all">
+                                    <input type="checkbox" class="check-animation w-5 h-5 text-sr-green rounded focus:ring-sr-green" data-day="6" data-period="morning" data-task="caps">
+                                    <span class="text-gray-700">Tomei 1 cápsula após o café ☕</span>
+                                </label>
+                                <label class="flex items-center space-x-3 cursor-pointer p-2 rounded-lg transition-all">
+                                    <input type="checkbox" class="check-animation w-5 h-5 text-sr-green rounded focus:ring-sr-green" data-day="6" data-period="morning" data-task="proud">
+                                    <span class="text-gray-700">Senti orgulho de mim 👑</span>
+                                </label>
+                            </div>
+                            <div class="space-y-3">
+                                <h4 class="font-montserrat font-semibold text-orange-500 text-sm">☀️ TARDE</h4>
+                                <label class="flex items-center space-x-3 cursor-pointer p-2 rounded-lg transition-all">
+                                    <input type="checkbox" class="check-animation w-5 h-5 text-sr-green rounded focus:ring-sr-green" data-day="6" data-period="afternoon" data-task="hobby">
+                                    <span class="text-gray-700">Dediquei tempo a um hobby 🎨</span>
+                                </label>
+                                <label class="flex items-center space-x-3 cursor-pointer p-2 rounded-lg transition-all">
+                                    <input type="checkbox" class="check-animation w-5 h-5 text-sr-green rounded focus:ring-sr-green" data-day="6" data-period="afternoon" data-task="laugh">
+                                    <span class="text-gray-700">Ri de verdade hoje 😂</span>
+                                </label>
+                            </div>
+                            <div class="space-y-3">
+                                <h4 class="font-montserrat font-semibold text-orange-500 text-sm">🌙 NOITE</h4>
+                                <label class="flex items-center space-x-3 cursor-pointer p-2 rounded-lg transition-all">
+                                    <input type="checkbox" class="check-animation w-5 h-5 text-sr-green rounded focus:ring-sr-green" data-day="6" data-period="night" data-task="reflect">
+                                    <span class="text-gray-700">Refleti sobre a semana 💭</span>
+                                </label>
+                                <label class="flex items-center space-x-3 cursor-pointer p-2 rounded-lg transition-all">
+                                    <input type="checkbox" class="check-animation w-5 h-5 text-sr-green rounded focus:ring-sr-green" data-day="6" data-period="night" data-task="gentle">
+                                    <span class="text-gray-700">Fui gentil comigo 🤲</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="day-celebration hidden mt-4 p-4 bg-green-100 rounded-lg text-center">
+                            <p class="text-green-800 font-semibold">🎉 Sexto dia! Falta só um! 💚</p>
+                        </div>
+                    </div>
+
+                    <!-- Dia 7 -->
+                    <div class="bg-gradient-to-br from-green-50 to-green-100 rounded-2xl p-6 shadow-lg card-hover border-2 border-green-200" data-day="7">
+                        <h3 class="font-montserrat font-bold text-xl text-sr-dark mb-4 flex items-center">
+                            <span class="bg-gradient-to-r from-sr-green to-green-400 text-white w-8 h-8 rounded-full flex items-center justify-center text-sm mr-3">7</span>
+                            Dia 7 - Nossa semana especial! 🎉✨
+                        </h3>
+                        <div class="grid md:grid-cols-3 gap-4">
+                            <div class="space-y-3">
+                                <h4 class="font-montserrat font-semibold text-orange-500 text-sm">🌅 MANHÃ</h4>
+                                <label class="flex items-center space-x-3 cursor-pointer p-2 rounded-lg transition-all">
+                                    <input type="checkbox" class="check-animation w-5 h-5 text-sr-green rounded focus:ring-sr-green" data-day="7" data-period="morning" data-task="caps">
+                                    <span class="text-gray-700">Tomei 1 cápsula após o café ☕</span>
+                                </label>
+                                <label class="flex items-center space-x-3 cursor-pointer p-2 rounded-lg transition-all">
+                                    <input type="checkbox" class="check-animation w-5 h-5 text-sr-green rounded focus:ring-sr-green" data-day="7" data-period="morning" data-task="gratitude">
+                                    <span class="text-gray-700">Agradeci por esta jornada 🙏</span>
+                                </label>
+                            </div>
+                            <div class="space-y-3">
+                                <h4 class="font-montserrat font-semibold text-orange-500 text-sm">☀️ TARDE</h4>
+                                <label class="flex items-center space-x-3 cursor-pointer p-2 rounded-lg transition-all">
+                                    <input type="checkbox" class="check-animation w-5 h-5 text-sr-green rounded focus:ring-sr-green" data-day="7" data-period="afternoon" data-task="celebration">
+                                    <span class="text-gray-700">Celebrei minha conquista 🥳</span>
+                                </label>
+                                <label class="flex items-center space-x-3 cursor-pointer p-2 rounded-lg transition-all">
+                                    <input type="checkbox" class="check-animation w-5 h-5 text-sr-green rounded focus:ring-sr-green" data-day="7" data-period="afternoon" data-task="share">
+                                    <span class="text-gray-700">Compartilhei minha alegria 💕</span>
+                                </label>
+                            </div>
+                            <div class="space-y-3">
+                                <h4 class="font-montserrat font-semibold text-orange-500 text-sm">🌙 NOITE</h4>
+                                <label class="flex items-center space-x-3 cursor-pointer p-2 rounded-lg transition-all">
+                                    <input type="checkbox" class="check-animation w-5 h-5 text-sr-green rounded focus:ring-sr-green" data-day="7" data-period="night" data-task="acknowledge">
+                                    <span class="text-gray-700">Reconheci minha força 💪</span>
+                                </label>
+                                <label class="flex items-center space-x-3 cursor-pointer p-2 rounded-lg transition-all">
+                                    <input type="checkbox" class="check-animation w-5 h-5 text-sr-green rounded focus:ring-sr-green" data-day="7" data-period="night" data-task="continue">
+                                    <span class="text-gray-700">Planejei continuar cuidando de mim 🌱</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="day-celebration hidden mt-4 p-4 bg-green-200 rounded-lg text-center">
+                            <p class="text-green-800 font-bold">🎉 UMA SEMANA COMPLETA! VOCÊ É INCRÍVEL! 💚✨</p>
+                        </div>
+                        <div class="mt-6 text-center bg-gradient-to-r from-green-200 to-green-300 rounded-lg p-4">
+                            <p class="font-montserrat font-bold text-green-800">
+                                🏆 Parabéns por completar 7 dias de autocuidado!
+                            </p>
+                            <p class="font-open-sans text-green-700 text-sm mt-2">
+                                "Você provou que merece todo esse amor. Continue assim!" - Adri 💜
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Progress Summary -->
+                    <div class="bg-gradient-to-r from-sr-purple to-sr-pink rounded-2xl p-6 text-white text-center">
+                        <h3 class="font-montserrat font-bold text-2xl mb-4">Como você está se sentindo? 💜</h3>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+                            <div class="bg-white/20 rounded-lg p-3">
+                                <div class="text-2xl font-bold" id="totalChecked">0</div>
+                                <div class="text-sm">Pequenos Gestos</div>
+                            </div>
+                            <div class="bg-white/20 rounded-lg p-3">
+                                <div class="text-2xl font-bold" id="daysCompleted">0</div>
+                                <div class="text-sm">Dias Completos</div>
+                            </div>
+                            <div class="bg-white/20 rounded-lg p-3">
+                                <div class="text-2xl font-bold" id="progressPercent">0%</div>
+                                <div class="text-sm">Do Seu Caminho</div>
+                            </div>
+                            <div class="bg-white/20 rounded-lg p-3">
+                                <div class="text-2xl font-bold">💜</div>
+                                <div class="text-sm">Você é Amazing!</div>
+                            </div>
+                        </div>
+                        <div class="bg-white/10 rounded-full h-4 mb-4">
+                            <div id="progressBar" class="progress-bar h-full rounded-full" style="width: 0%"></div>
+                        </div>
+                        <p class="font-open-sans text-sm opacity-90">
+                            Lembre-se: cada checkbox marcado é um ato de amor próprio ✨
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Daily Tips -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="font-montserrat font-bold text-3xl md:text-4xl text-center text-sr-dark mb-12">
+                    Dicas Carinhosas da <span class="text-sr-purple">Adri</span> 💕
+                </h2>
+                
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="bg-gradient-to-br from-blue-50 to-blue-100 p-6 rounded-2xl text-center card-hover">
+                        <div class="text-4xl mb-4">💧</div>
+                        <h3 class="font-montserrat font-bold text-lg text-sr-dark mb-3">Hidratação com Amor</h3>
+                        <p class="font-open-sans text-gray-600">
+                            "Beba água como se fosse um beijo na sua alma. Seu corpo merece esse carinho!"
+                        </p>
+                    </div>
+                    
+                    <div class="bg-gradient-to-br from-green-50 to-green-100 p-6 rounded-2xl text-center card-hover">
+                        <div class="text-4xl mb-4">💃</div>
+                        <h3 class="font-montserrat font-bold text-lg text-sr-dark mb-3">Movimento Gostoso</h3>
+                        <p class="font-open-sans text-gray-600">
+                            "Dance na cozinha, brinque com as crianças, se espreguice. Movimento é alegria!"
+                        </p>
+                    </div>
+                    
+                    <div class="bg-gradient-to-br from-purple-50 to-purple-100 p-6 rounded-2xl text-center card-hover">
+                        <div class="text-4xl mb-4">🫶</div>
+                        <h3 class="font-montserrat font-bold text-lg text-sr-dark mb-3">Autocuidado</h3>
+                        <p class="font-open-sans text-gray-600">
+                            "Cuidar de você não é egoísmo, é necessidade. Você merece todo esse amor!"
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="py-16 gradient-bg">
+        <div class="container mx-auto px-4 text-center">
+            <div class="max-w-3xl mx-auto">
+                <h2 class="font-montserrat font-bold text-3xl md:text-4xl text-white mb-6">
+                    Vamos juntas nessa jornada? 💜
+                </h2>
+                <p class="font-open-sans text-lg text-white/90 mb-8">
+                    Não é sobre ser perfeita, é sobre ser gentil com você mesma.<br>
+                    <strong>Autocuidado é um ato revolucionário!</strong>
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                    <button class="bg-white text-sr-purple font-montserrat font-bold px-8 py-4 rounded-full shadow-lg hover:shadow-xl transition-all">
+                        💌 Conversar com a Adri
+                    </button>
+                    <div class="bg-white/10 text-white px-6 py-3 rounded-full glass-effect">
+                        <span class="font-montserrat font-semibold">💜 SR</span> Suplementos
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Variáveis globais
+        let streakCount = 0;
+        let badgeCount = 0;
+        let totalMessages = 0;
+
+        // Mensagens diárias da Adri
+        const adriMessages = [
+            "Oi, linda! Que bom te ver aqui hoje. Lembra: não é sobre perfeição, é sobre consistência. Cada pequeno gesto que você faz por você mesma já é uma vitória! 🌟",
+            "Olha você aqui de novo! Isso é amor próprio em ação. Hoje vamos com calma, sem pressão, apenas cuidando de quem mais merece: VOCÊ! 💖",
+            "Terceiro dia juntas! Sabe o que isso significa? Que você está criando um hábito de se amar. Estou tão orgulhosa! Continue assim, sem pressa! 🌸",
+            "Meio da semana e você aqui! Que dedicação linda. Hoje vamos celebrar cada pequeno gesto de autocuidado. Você está indo incrível! ✨",
+            "Olha só essa consistência! Cinco dias cuidando de você com tanto carinho. Já consegue sentir a diferença? Eu tenho certeza que sim! 🦋",
+            "Sexto dia! Estamos quase completando nossa primeira semana juntas. Que jornada linda essa, não é? Você está radiante! 🌺",
+            "UMA SEMANA COMPLETA! 🎉 Sete dias de puro autocuidado! Você provou para si mesma que merece todo esse amor. Que orgulho de você! 💜"
+        ];
+
+        // Sistema de badges
+        const badges = [
+            { id: 'first_day', name: 'Primeiro Passo', emoji: '🌱', description: 'Completou seu primeiro dia' },
+            { id: 'water_lover', name: 'Amante da Água', emoji: '💧', description: 'Bebeu água por 3 dias seguidos' },
+            { id: 'week_warrior', name: 'Guerreira da Semana', emoji: '🏆', description: 'Completou 7 dias' },
+            { id: 'self_care_queen', name: 'Rainha do Autocuidado', emoji: '👑', description: 'Fez autocuidado por 5 dias' },
+            { id: 'consistency_star', name: 'Estrela da Consistência', emoji: '⭐', description: 'Sequência de 5 dias' },
+            { id: 'mindful_eater', name: 'Alimentação Consciente', emoji: '🍽️', description: 'Comeu com atenção por 3 dias' }
+        ];
+
+        // Dark mode support
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.classList.add('dark');
+        }
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', event => {
+            if (event.matches) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+        });
+
+        // Smooth scroll
+        function scrollToChecklist() {
+            document.getElementById('checklist').scrollIntoView({ 
+                behavior: 'smooth' 
+            });
+        }
+
+        // Atualizar mensagem diária da Adri
+        function updateAdriMessage() {
+            const today = new Date().getDay();
+            const messageElement = document.getElementById('adriDailyMessage');
+            messageElement.textContent = adriMessages[today] || adriMessages[0];
+            
+            // Incrementar contador de mensagens
+            totalMessages++;
+            document.getElementById('adriMessages').textContent = totalMessages;
+            localStorage.setItem('adriMessages', totalMessages);
+        }
+
+        // Sistema de badges
+        function initializeBadges() {
+            const container = document.getElementById('badgesContainer');
+            const earnedBadges = JSON.parse(localStorage.getItem('earnedBadges') || '[]');
+            
+            badges.forEach(badge => {
+                const isEarned = earnedBadges.includes(badge.id);
+                const badgeDiv = document.createElement('div');
+                badgeDiv.className = `text-center p-4 rounded-xl transition-all ${isEarned ? 'bg-gradient-to-br from-yellow-100 to-yellow-200 badge-glow' : 'bg-gray-100 grayscale opacity-50'}`;
+                badgeDiv.innerHTML = `
+                    <div class="text-3xl mb-2">${badge.emoji}</div>
+                    <div class="font-montserrat font-bold text-sm text-gray-800">${badge.name}</div>
+                    <div class="text-xs text-gray-600 mt-1">${badge.description}</div>
+                `;
+                container.appendChild(badgeDiv);
+            });
+            
+            badgeCount = earnedBadges.length;
+            document.getElementById('badgeCount').textContent = badgeCount;
+        }
+
+        // Ganhar badge
+        function earnBadge(badgeId) {
+            const earnedBadges = JSON.parse(localStorage.getItem('earnedBadges') || '[]');
+            if (!earnedBadges.includes(badgeId)) {
+                earnedBadges.push(badgeId);
+                localStorage.setItem('earnedBadges', JSON.stringify(earnedBadges));
+                
+                const badge = badges.find(b => b.id === badgeId);
+                if (badge) {
+                    showCelebration(`Novo Badge! ${badge.emoji}`, `Você ganhou: ${badge.name}!`);
+                }
+                
+                // Atualizar display
+                initializeBadges();
+            }
+        }
+
+        // Confetti animation
+        function createConfetti() {
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.animationDelay = Math.random() * 3 + 's';
+                confetti.style.backgroundColor = ['#8B5CF6', '#EC4899', '#F97316', '#10B981'][Math.floor(Math.random() * 4)];
+                document.body.appendChild(confetti);
+                
+                setTimeout(() => confetti.remove(), 3000);
+            }
+        }
+
+        // Show celebration modal
+        function showCelebration(title, message) {
+            document.getElementById('celebrationTitle').textContent = title;
+            document.getElementById('celebrationMessage').textContent = message;
+            document.getElementById('celebrationModal').classList.remove('hidden');
+            createConfetti();
+        }
+
+        // Close celebration modal
+        function closeCelebration() {
+            document.getElementById('celebrationModal').classList.add('hidden');
+        }
+
+        // Check if day is completed
+        function checkDayCompletion(day) {
+            const dayElement = document.querySelector(`[data-day="${day}"]`);
+            const checkboxes = dayElement.querySelectorAll('input[type="checkbox"]');
+            const checkedBoxes = dayElement.querySelectorAll('input[type="checkbox"]:checked');
+            
+            if (checkboxes.length === checkedBoxes.length && checkboxes.length > 0) {
+                // Day completed!
+                const celebration = dayElement.querySelector('.day-celebration');
+                if (celebration && celebration.classList.contains('hidden')) {
+                    celebration.classList.remove('hidden');
+                    
+                    // Show celebration modal
+                    setTimeout(() => {
+                        showCelebration(
+                            '🎉 Dia Completo!', 
+                            `Você completou todas as atividades do Dia ${day}! A Adri está orgulhosa! 💜`
+                        );
+                    }, 500);
+                    
+                    // Check for badges
+                    if (day === 1) earnBadge('first_day');
+                    if (day === 7) earnBadge('week_warrior');
+                }
+            } else {
+                // Day not completed
+                const celebration = dayElement.querySelector('.day-celebration');
+                if (celebration) {
+                    celebration.classList.add('hidden');
+                }
+            }
+        }
+
+        // Progress calculation
+        function updateProgress() {
+            const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+            const totalTasks = checkboxes.length;
+            let checkedTasks = 0;
+            const daysProgress = {};
+
+            checkboxes.forEach(checkbox => {
+                if (checkbox.checked) {
+                    checkedTasks++;
+                }
+                
+                const day = checkbox.dataset.day;
+                if (!daysProgress[day]) {
+                    daysProgress[day] = { total: 0, checked: 0 };
+                }
+                daysProgress[day].total++;
+                if (checkbox.checked) {
+                    daysProgress[day].checked++;
+                }
+            });
+
+            // Count complete days
+            let daysCompleted = 0;
+            Object.keys(daysProgress).forEach(day => {
+                if (daysProgress[day].checked === daysProgress[day].total) {
+                    daysCompleted++;
+                }
+            });
+
+            const progressPercent = Math.round((checkedTasks / totalTasks) * 100);
+
+            // Update UI
+            document.getElementById('totalChecked').textContent = checkedTasks;
+            document.getElementById('daysCompleted').textContent = daysCompleted;
+            document.getElementById('progressPercent').textContent = progressPercent + '%';
+            document.getElementById('progressBar').style.width = progressPercent + '%';
+
+            // Update streak
+            streakCount = calculateStreak();
+            document.getElementById('streakCount').textContent = streakCount;
+
+            // Save progress
+            localStorage.setItem('weeklyProgress', JSON.stringify({
+                totalChecked: checkedTasks,
+                daysCompleted: daysCompleted,
+                progressPercent: progressPercent,
+                streakCount: streakCount
+            }));
+        }
+
+        // Calculate streak
+        function calculateStreak() {
+            let streak = 0;
+            for (let day = 1; day <= 7; day++) {
+                const dayElement = document.querySelector(`[data-day="${day}"]`);
+                const checkboxes = dayElement.querySelectorAll('input[type="checkbox"]');
+                const checkedBoxes = dayElement.querySelectorAll('input[type="checkbox"]:checked');
+                
+                if (checkboxes.length === checkedBoxes.length && checkboxes.length > 0) {
+                    streak++;
+                } else {
+                    break;
+                }
+            }
+            
+            // Check streak badges
+            if (streak >= 5) earnBadge('consistency_star');
+            
+            return streak;
+        }
+
+        // Enhanced checkbox handling
+        function saveCheckbox(element) {
+            const key = `${element.dataset.day}-${element.dataset.period}-${element.dataset.task}`;
+            localStorage.setItem(key, element.checked);
+            
+            // Add visual feedback
+            if (element.checked) {
+                element.closest('label').classList.add('bg-green-50', 'transform', 'scale-105');
+                setTimeout(() => {
+                    element.closest('label').classList.remove('transform', 'scale-105');
+                }, 300);
+            } else {
+                element.closest('label').classList.remove('bg-green-50');
+            }
+            
+            // Check if day is completed
+            const day = element.dataset.day;
+            setTimeout(() => checkDayCompletion(day), 100);
+            
+            updateProgress();
+        }
+
+        function loadCheckboxes() {
+            const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+            checkboxes.forEach(checkbox => {
+                const key = `${checkbox.dataset.day}-${checkbox.dataset.period}-${checkbox.dataset.task}`;
+                const saved = localStorage.getItem(key);
+                if (saved === 'true') {
+                    checkbox.checked = true;
+                    checkbox.closest('label').classList.add('bg-green-50');
+                }
+                
+                checkbox.addEventListener('change', () => saveCheckbox(checkbox));
+            });
+            
+            // Check all days for completion
+            for (let day = 1; day <= 7; day++) {
+                checkDayCompletion(day);
+            }
+            
+            updateProgress();
+        }
+
+        // Load saved data
+        function loadSavedData() {
+            // Load messages counter
+            totalMessages = parseInt(localStorage.getItem('adriMessages') || '1');
+            document.getElementById('adriMessages').textContent = totalMessages;
+            
+            // Load progress
+            const savedProgress = localStorage.getItem('weeklyProgress');
+            if (savedProgress) {
+                const progress = JSON.parse(savedProgress);
+                document.getElementById('totalChecked').textContent = progress.totalChecked || 0;
+                document.getElementById('daysCompleted').textContent = progress.daysCompleted || 0;
+                document.getElementById('progressPercent').textContent = (progress.progressPercent || 0) + '%';
+                document.getElementById('progressBar').style.width = (progress.progressPercent || 0) + '%';
+                document.getElementById('streakCount').textContent = progress.streakCount || 0;
+            }
+        }
+
+        // Initialize app
+        document.addEventListener('DOMContentLoaded', function() {
+            updateAdriMessage();
+            initializeBadges();
+            loadSavedData();
+            loadCheckboxes();
+            
+            // Show welcome message
+            setTimeout(() => {
+                if (!localStorage.getItem('hasVisited')) {
+                    showCelebration(
+                        'Bem-vinda! 💜', 
+                        'Oi, linda! Sou a Adri e vou te acompanhar nessa jornada de autocuidado. Vamos juntas? 🤗'
+                    );
+                    localStorage.setItem('hasVisited', 'true');
+                }
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
